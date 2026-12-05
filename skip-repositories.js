@@ -20,6 +20,7 @@ export const platformFrameworks = [
   { repo: 'skip-calendar', name: 'Calendar' },
   { repo: 'skip-contacts', name: 'Contacts' },
   { repo: 'skip-ffi', name: 'FFI' },
+  { repo: 'skip-game-services', name: 'Game Services' },
   { repo: 'skip-script', name: 'JavaScriptCore' },
   { repo: 'skip-keychain', name: 'Keychain' },
   { repo: 'skip-nfc', name: 'NFC' },
