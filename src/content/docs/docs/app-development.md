@@ -174,14 +174,14 @@ This section only applies to [Skip Fuse](/docs/modes/#fuse). A [Skip Lite](/docs
 
 Skip lets you share all or parts of your user interface across both platforms. Because Skip translates your SwiftUI views to Jetpack Compose on Android, the result is a fully native user interface on both platforms, not a cross-platform approximation.
 
-On Android, `import SwiftUI` provides SkipFuseUI, which bridges SwiftUI views to Jetpack Compose. Your Views and their SwiftUI properties must use **default (internal) or public visibility**. Private views and properties are not visible to Skip's bridging layer and will not appear on Android. Here is an example of a valid cross-platform SwiftUI view:
+On Android, `import SwiftUI` provides SkipFuseUI, which bridges SwiftUI views to Jetpack Compose. Your Views must use **default (internal) or public visibility**: a private view is not visible to Skip's bridging layer and will not appear on Android. Their `@State`, `@Environment`, `@FocusState`, `@GestureState` and `@AppStorage` properties can be `private` since Skip 1.9.27 with SkipFuseUI 1.19.5; earlier releases need them internal or public. Here is an example of a valid cross-platform SwiftUI view:
 
 ```swift
 import SwiftUI
 
-struct MyView : View {
-    @State var counter = 1 // Use internal or public access for all SwiftUI types and members
-    private let title = "..." // OK to use private for non-SwiftUI members 
+struct MyView : View { // Use internal or public access for SwiftUI types
+    @State private var counter = 1 // private requires Skip 1.9.27 and SkipFuseUI 1.19.5
+    private let title = "..."
     ...
 
     var body: some View {
